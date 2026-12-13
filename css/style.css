@@ -952,3 +952,30 @@ footer p {
     border-radius: 3px 0 0 3px;
     box-shadow: -5px 5px 12px rgba(0, 0, 0, 0.5);
 }
+/* PHYSICAL BOOK OPENING */
+
+.book-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.book-3d .book-cover {
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform 1.4s ease-in-out;
+}
+
+.book-3d.opening .book-cover {
+    transform: perspective(1500px) rotateY(-155deg);
+}
+
+.book-3d.opening .book-spine {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.book-3d.opening .book-pages {
+    transform: translateX(5px);
+    transition: transform 1.4s ease;
+}
