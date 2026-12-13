@@ -896,3 +896,58 @@ footer p {
         transform: translateY(0) scale(1);
     }
 }
+/* 3D HARDCOVER BOOK */
+
+.book-3d {
+    position: relative;
+    width: min(75vw, 340px);
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+.book-3d .book-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: cover;
+    position: relative;
+    z-index: 3;
+    border-radius: 3px 5px 5px 3px;
+}
+
+.book-pages {
+    position: absolute;
+    top: 8px;
+    right: -12px;
+    width: 14px;
+    height: calc(100% - 16px);
+    background: repeating-linear-gradient(
+        to right,
+        #e8dfcc 0px,
+        #fff9e9 2px,
+        #d6cbb7 4px
+    );
+    transform: skewY(2deg);
+    z-index: 1;
+    border-radius: 0 3px 3px 0;
+}
+
+.book-spine {
+    position: absolute;
+    top: 0;
+    left: -13px;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        #17101e,
+        #493052,
+        #24172c
+    );
+    transform: skewY(-2deg);
+    transform-origin: right;
+    z-index: 2;
+    border-radius: 3px 0 0 3px;
+    box-shadow: -5px 5px 12px rgba(0, 0, 0, 0.5);
+}
