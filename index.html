@@ -12,6 +12,28 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+    <script>
+    function openBook() {
+
+        const cover = document.getElementById("bookOpening");
+        const main = document.getElementById("mainContent");
+
+        cover.style.transition = "opacity 0.8s ease";
+        cover.style.opacity = "0";
+
+        setTimeout(() => {
+            cover.style.display = "none";
+            main.style.display = "block";
+            main.style.opacity = "0";
+            main.style.transition = "opacity 1s ease";
+
+            setTimeout(() => {
+                main.style.opacity = "1";
+            }, 50);
+
+        }, 800);
+    }
+</script>
 <body>
 
     <header class="site-header">
