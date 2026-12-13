@@ -15,8 +15,15 @@
     <script>
     function openBook() {
 
-        const cover = document.getElementById("bookOpening");
-        const main = document.getElementById("mainContent");
+    const book = document.querySelector(".book-3d");
+    const cover = document.getElementById("bookOpening");
+    const main = document.getElementById("mainContent");
+
+    if (book.classList.contains("opening")) return;
+
+    book.classList.add("opening");
+
+    setTimeout(() => {
 
         cover.style.transition = "opacity 0.8s ease";
         cover.style.opacity = "0";
@@ -32,8 +39,10 @@
             }, 50);
 
         }, 800);
-    }
-</script>
+
+    }, 1400);
+}
+    </script>
 <body>
 
     <header class="site-header">
