@@ -12,32 +12,31 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-    <script>
+  <script>
 
 let bookOpeningTimer;
 let bookAlreadyOpened = false;
 
 function openBook() {
 
+    if (bookAlreadyOpened) return;
+
     const book = document.querySelector(".book-3d");
     const cover = document.getElementById("bookOpening");
     const main = document.getElementById("mainContent");
 
-    // Prevent multiple opening attempts
-    if (bookAlreadyOpened) return;
+    if (!book || !cover || !main) return;
 
     bookAlreadyOpened = true;
 
-    // Cancel automatic timer if user clicks first
     clearTimeout(bookOpeningTimer);
 
-    // Start physical cover opening
     book.classList.add("opening");
 
-    // Wait for cover animation
+    // Wait for physical cover opening
     setTimeout(() => {
 
-        cover.style.transition = "opacity 0.8s ease";
+        cover.style.transition = "opacity 1s ease";
         cover.style.opacity = "0";
 
         setTimeout(() => {
@@ -46,29 +45,39 @@ function openBook() {
 
             main.style.display = "block";
             main.style.opacity = "0";
-            main.style.transition = "opacity 1s ease";
+            main.style.transition = "opacity 1.2s ease";
 
             requestAnimationFrame(() => {
                 main.style.opacity = "1";
             });
 
-        }, 800);
+        }, 1000);
 
     }, 1800);
 }
 
 
-// Automatically open book after 7 seconds
+// AUTOMATIC OPENING AFTER 7 SECONDS
 
-window.addEventListener("load", () => {
+function startBookTimer() {
 
     bookOpeningTimer = setTimeout(() => {
         openBook();
     }, 7000);
 
-});
+}
 
-</script>
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", startBookTimer);
+
+} else {
+
+    startBookTimer();
+
+}
+
+</script>  
 <body>
 
     <header class="site-header">
