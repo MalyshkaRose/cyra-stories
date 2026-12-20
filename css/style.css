@@ -1536,3 +1536,52 @@ footer p {
 .book-3d.opening {
     transform: translateX(calc(-1 * min(37.5vw, 170px)));
 }
+/* ========================================
+   CLOSED BOOK INITIAL STATE
+======================================== */
+
+.book-inner {
+    width: 100% !important;
+    height: 100% !important;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    overflow: hidden !important;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+
+    z-index: 2;
+}
+
+/* HIDE THE SECOND PAGE UNTIL OPENING */
+
+.book-page.right-page {
+    visibility: hidden;
+}
+
+/* OPEN BOOK STATE */
+
+.book-3d.opening .book-inner {
+    width: 200% !important;
+    overflow: hidden !important;
+}
+
+.book-3d.opening .book-page.right-page {
+    visibility: visible;
+}
+
+/* KEEP FRONT COVER ABOVE INNER PAGES */
+
+.book-3d .book-cover {
+    position: relative;
+    z-index: 3;
+}
+
+/* PREVENT CLOSED BOOK FROM SHOWING SPREAD */
+
+.book-3d:not(.opening) .book-inner {
+    width: 100% !important;
+}
