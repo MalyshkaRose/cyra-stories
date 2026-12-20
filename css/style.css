@@ -868,8 +868,11 @@ footer p {
     background: #fffaf0;
     border: 1px solid #e5dac8;
     box-shadow:
-        inset 5px 0 8px rgba(90,70,50,.08),
-        inset -5px 0 8px rgba(90,70,50,.08);
+    inset 5px 0 8px rgba(90,70,50,.08),
+    inset -5px 0 8px rgba(90,70,50,.08),
+    3px 0 2px #e8d9b9,
+    5px 0 2px #d8c69f,
+    7px 1px 3px rgba(0,0,0,.18);
 }
 
 /* PAGE SURFACE */
