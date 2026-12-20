@@ -9,75 +9,6 @@
 
     <link rel="stylesheet" href="css/style.css">
 </head>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-  <script>
-
-let bookOpeningTimer;
-let bookAlreadyOpened = false;
-
-function openBook() {
-
-    if (bookAlreadyOpened) return;
-
-    const book = document.querySelector(".book-3d");
-    const cover = document.getElementById("bookOpening");
-    const main = document.getElementById("mainContent");
-
-    if (!book || !cover || !main) return;
-
-    bookAlreadyOpened = true;
-
-    clearTimeout(bookOpeningTimer);
-
-    book.classList.add("opening");
-
-    // Wait for physical cover opening
-    setTimeout(() => {
-
-        cover.style.transition = "opacity 1s ease";
-        cover.style.opacity = "0";
-
-        setTimeout(() => {
-
-            cover.style.display = "none";
-
-            main.style.display = "block";
-            main.style.opacity = "0";
-            main.style.transition = "opacity 1.2s ease";
-
-            requestAnimationFrame(() => {
-                main.style.opacity = "1";
-            });
-
-        }, 1000);
-
-    }, 1800);
-}
-
-
-// AUTOMATIC OPENING AFTER 7 SECONDS
-
-function startBookTimer() {
-
-    bookOpeningTimer = setTimeout(() => {
-        openBook();
-    }, 7000);
-
-}
-
-if (document.readyState === "loading") {
-
-    document.addEventListener("DOMContentLoaded", startBookTimer);
-
-} else {
-
-    startBookTimer();
-
-}
-
-</script>  
 <body>
 
     <header class="site-header">
@@ -273,7 +204,65 @@ This story is about a man who is suffering from Philophobia, a girl who is Depre
         </p>
 
     </footer>
+<script>
 
+// FOOTER YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// BOOK OPENING
+
+let bookOpeningTimer;
+let bookAlreadyOpened = false;
+
+function openBook() {
+
+    if (bookAlreadyOpened) return;
+
+    const book = document.querySelector(".book-3d");
+    const cover = document.getElementById("bookOpening");
+    const main = document.getElementById("mainContent");
+
+    if (!book || !cover || !main) return;
+
+    bookAlreadyOpened = true;
+
+    clearTimeout(bookOpeningTimer);
+
+    book.classList.add("opening");
+
+    setTimeout(() => {
+
+        cover.style.transition = "opacity 1s ease";
+        cover.style.opacity = "0";
+
+        setTimeout(() => {
+
+            cover.style.display = "none";
+
+            main.style.display = "block";
+            main.style.opacity = "0";
+            main.style.transition = "opacity 1.2s ease";
+
+            requestAnimationFrame(() => {
+                main.style.opacity = "1";
+            });
+
+        }, 1000);
+
+    }, 1800);
+}
+
+
+// AUTOMATIC OPENING AFTER 7 SECONDS
+
+bookOpeningTimer = setTimeout(() => {
+    openBook();
+}, 7000);
+
+</script>
 </body>
 
 </html>
