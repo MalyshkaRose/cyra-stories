@@ -269,13 +269,10 @@ This story is about a man who is suffering from Philophobia, a girl who is Depre
 <script>
 
 // FOOTER YEAR
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-
 // BOOK OPENING
-
 let bookOpeningTimer;
 let bookAlreadyOpened = false;
 
@@ -290,42 +287,37 @@ function openBook() {
     if (!book || !cover || !main) return;
 
     bookAlreadyOpened = true;
-
     clearTimeout(bookOpeningTimer);
 
-    // Start cover opening
+    // Start the book opening and page-turn animation
     book.classList.add("opening");
 
-    // Wait until the book-opening animation finishes
+    // Wait for the page-turn animation to finish
     setTimeout(() => {
 
-        // Hide the book screen completely first
+        // Fade out the book-opening screen
         cover.style.transition = "opacity 0.8s ease";
         cover.style.opacity = "0";
 
+        // Reveal the existing introduction after the book disappears
         setTimeout(() => {
 
             cover.style.display = "none";
 
-            // Only now reveal the introduction
             main.style.display = "block";
             main.style.opacity = "0";
+            main.style.transition = "opacity 1.2s ease";
 
             requestAnimationFrame(() => {
-
-                main.style.transition = "opacity 1.2s ease";
                 main.style.opacity = "1";
-
             });
 
         }, 850);
 
-    }, 1800);
+    }, 3800);
 }
 
-
 // AUTOMATIC OPENING AFTER 7 SECONDS
-
 bookOpeningTimer = setTimeout(() => {
     openBook();
 }, 7000);
