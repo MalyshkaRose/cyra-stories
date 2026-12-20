@@ -1515,3 +1515,24 @@ footer p {
         transform: translateX(-37.5vw);
     }
 }
+/* CLOSED BOOK: HIDE INNER SPREAD */
+
+.book-inner {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    left: 0;
+}
+
+/* OPEN BOOK: EXPAND TO TWO PAGES */
+
+.book-3d.opening .book-inner {
+    width: 200% !important;
+    overflow: hidden !important;
+}
+
+/* OPEN BOOK CENTER POSITION */
+
+.book-3d.opening {
+    transform: translateX(calc(-1 * min(37.5vw, 170px)));
+}
