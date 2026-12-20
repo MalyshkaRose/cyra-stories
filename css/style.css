@@ -1084,3 +1084,212 @@ footer p {
         inset 8px 0 15px rgba(0,0,0,0.12),
         4px 5px 15px rgba(0,0,0,0.25);
 }
+/* ========================================
+   OPEN BOOK: DEDICATION & TITLE PAGES
+======================================== */
+
+.book-inner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+
+    background: #f5eddf;
+    border-radius: 3px 5px 5px 3px;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.3),
+        inset 0 0 20px rgba(90,65,40,.08);
+}
+
+.book-page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #e9decb,
+            #fffaf0 18%,
+            #fffaf0 85%,
+            #e9decb
+        );
+
+    color: #49364b;
+
+    font-family: "Palatino Linotype", Georgia, serif;
+}
+
+.left-page {
+    border-right: 1px solid rgba(100,75,60,.18);
+
+    box-shadow:
+        inset -12px 0 18px rgba(80,55,40,.09);
+}
+
+.right-page {
+    box-shadow:
+        inset 12px 0 18px rgba(80,55,40,.09);
+}
+
+/* CENTRE BINDING */
+
+.book-inner::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 18px;
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(65,45,35,.16),
+            rgba(255,255,255,.25),
+            rgba(65,45,35,.16)
+        );
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    width: 82%;
+    height: 88%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 10px;
+}
+
+/* ORNAMENTS */
+
+.page-ornament {
+    color: #a77b91;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.bottom-ornament {
+    margin-top: 15px;
+    font-size: 22px;
+}
+
+/* DEDICATION */
+
+.dedication-content h2 {
+    font-size: clamp(9px, 1.5vw, 13px);
+
+    letter-spacing: 4px;
+
+    color: #88627b;
+
+    margin-bottom: 24px;
+}
+
+.dedication-text p {
+    font-size: clamp(7px, 1.15vw, 11px);
+
+    line-height: 2;
+
+    color: #51404c;
+
+    margin-bottom: 15px;
+}
+
+/* TITLE PAGE */
+
+.title-author-top {
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #9b758e;
+
+    margin-bottom: 22px;
+}
+
+.title-content h1 {
+    font-size: clamp(20px, 3.5vw, 32px);
+
+    line-height: 1.35;
+
+    letter-spacing: 3px;
+
+    color: #4d344c;
+
+    margin-bottom: 18px;
+}
+
+.title-decoration {
+    color: #a77b91;
+
+    font-size: 17px;
+
+    margin: 12px 0 20px;
+}
+
+.title-tagline {
+    font-size: clamp(8px, 1.2vw, 12px);
+
+    line-height: 1.9;
+
+    font-style: italic;
+
+    color: #796276;
+}
+
+.title-author-bottom {
+    position: absolute;
+
+    bottom: 12px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #8e6882;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 500px) {
+
+    .dedication-text p {
+        font-size: 7px;
+        line-height: 1.7;
+        margin-bottom: 9px;
+    }
+
+    .dedication-content h2 {
+        margin-bottom: 15px;
+    }
+
+    .title-content h1 {
+        font-size: 19px;
+    }
+
+    .page-content {
+        width: 90%;
+    }
+}
