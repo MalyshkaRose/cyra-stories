@@ -1481,3 +1481,37 @@ footer p {
 .book-3d.opening {
     transform-origin: center center;
 }
+/* FIX: CENTER THE OPEN BOOK */
+
+.book-3d.opening {
+    animation: none;
+
+    transform:
+        translateX(calc(-1 * min(37.5vw, 170px)));
+
+    transition: transform 1s ease;
+}
+
+/* KEEP THE TWO-PAGE SPREAD WITHIN VIEW */
+
+.book-inner {
+    width: 200% !important;
+    max-width: none !important;
+    left: 0;
+}
+
+/* KEEP PAGE PROPORTIONS */
+
+.book-page {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE OPEN BOOK */
+
+@media (max-width: 600px) {
+
+    .book-3d.opening {
+        transform: translateX(-37.5vw);
+    }
+}
