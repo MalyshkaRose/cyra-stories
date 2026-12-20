@@ -844,28 +844,47 @@ footer p {
 }
 
 .flip-page[data-density="hard"] {
-    background: #211526;
-    border: 5px solid #211526;
-    border-radius: 5px;
-    overflow: hidden;
+    position: relative;
+    overflow: visible !important;
+    background: #24172a;
+    border: 5px solid #24172a;
+    border-radius: 8px 3px 3px 8px;
 
     box-shadow:
-    inset 7px 0 10px rgba(255,255,255,.08),
-    inset -5px 0 8px rgba(0,0,0,.25),
-    4px 3px 8px rgba(0,0,0,.35),
-    8px 6px 15px rgba(0,0,0,.22);
-   border-radius: 9px 3px 3px 9px;
-transform: translateZ(2px);
+        5px 5px 12px rgba(0,0,0,.35),
+        9px 9px 20px rgba(0,0,0,.25);
 }
 
+/* Rounded spine edge */
+.flip-page[data-density="hard"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 12px;
+    height: 100%;
+
+    background: linear-gradient(
+        to right,
+        #100a16,
+        #49304f,
+        #24172a
+    );
+
+    border-radius: 7px 0 0 7px;
+    z-index: 3;
+}
+
+/* Front cover artwork */
 .flip-page[data-density="hard"] img {
+    position: relative;
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
     border-radius: 2px;
+    z-index: 1;
 }
-
 /* PAPER EDGES */
 
 .flip-page:not([data-density="hard"]) {
