@@ -1094,28 +1094,3 @@ footer p {
         animation: none;
     }
 }
-/* FIX: KEEP BOOK COVER ATTACHED TO SPINE */
-
-.book-3d {
-    transform-style: preserve-3d;
-    perspective: 1800px;
-}
-
-.book-3d .book-cover {
-    position: relative;
-    z-index: 3;
-    transform-origin: left center;
-    backface-visibility: hidden;
-}
-
-.book-3d.opening .book-cover {
-    transform: rotateY(-165deg) translateZ(12px);
-}
-
-.book-3d.opening .book-pages {
-    transform: none;
-}
-
-.book-3d.opening .book-spine {
-    opacity: 1;
-}
