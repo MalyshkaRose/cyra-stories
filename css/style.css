@@ -1358,3 +1358,50 @@ footer p {
     pointer-events: none;
     z-index: 5;
 }
+/* FIX: OPEN BOOK DIMENSIONS */
+
+.book-3d {
+    width: min(75vw, 340px);
+}
+
+.book-inner {
+    width: 100% !important;
+    height: 100% !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+
+    overflow: hidden !important;
+}
+
+.book-page {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    overflow: hidden !important;
+}
+
+.page-content {
+    width: 88%;
+    min-width: 0;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.title-content h1 {
+    font-size: clamp(17px, 2.5vw, 25px) !important;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.title-tagline {
+    font-size: 10px !important;
+    line-height: 1.8;
+}
+
+.dedication-text p {
+    font-size: 9px !important;
+    line-height: 1.8;
+}
