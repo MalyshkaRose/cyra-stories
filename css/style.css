@@ -843,22 +843,42 @@ footer p {
     margin: auto;
 }
 
-.flip-page {
-    background: #fffaf0;
-    color: #49364b;
-    font-family: "Palatino Linotype", Georgia, serif;
+.flip-page[data-density="hard"] {
+    background: #211526;
+    border: 5px solid #211526;
+    border-radius: 5px;
     overflow: hidden;
-    box-sizing: border-box;
-    border: 1px solid #e6dccb;
+
+    box-shadow:
+        3px 3px 5px rgba(0,0,0,.35),
+        7px 8px 12px rgba(0,0,0,.25);
 }
 
-.flip-page img {
+.flip-page[data-density="hard"] img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
+    border-radius: 2px;
 }
 
+/* PAPER EDGES */
+
+.flip-page:not([data-density="hard"]) {
+    background: #fffaf0;
+    border: 1px solid #e5dac8;
+    box-shadow:
+        inset 5px 0 8px rgba(90,70,50,.08),
+        inset -5px 0 8px rgba(90,70,50,.08);
+}
+
+/* PAGE SURFACE */
+
+.flip-page {
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "Palatino Linotype", Georgia, serif;
+}
 .blank-page {
     background:
         linear-gradient(
