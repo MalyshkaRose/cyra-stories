@@ -1405,3 +1405,79 @@ footer p {
     font-size: 9px !important;
     line-height: 1.8;
 }
+/* ========================================
+   REALISTIC OPEN BOOK PROPORTIONS
+======================================== */
+
+.book-3d {
+    width: min(75vw, 340px);
+    overflow: visible;
+}
+
+/* DOUBLE WIDTH WHEN BOOK OPENS */
+
+.book-inner {
+    position: absolute !important;
+
+    top: 0;
+    left: 0;
+
+    width: 200% !important;
+    height: 100% !important;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+
+    overflow: hidden;
+}
+
+/* INDIVIDUAL PAGES */
+
+.book-page {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* CENTRE BINDING */
+
+.book-inner::after {
+    left: 50%;
+
+    width: 24px;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(65,45,35,.20),
+            rgba(255,255,255,.35),
+            rgba(65,45,35,.20)
+        );
+}
+
+/* TITLE PAGE */
+
+.title-content h1 {
+    font-size: clamp(24px, 3vw, 34px) !important;
+    white-space: nowrap;
+    letter-spacing: 2px;
+}
+
+/* DEDICATION PAGE */
+
+.dedication-content {
+    padding: 20px;
+}
+
+.dedication-text p {
+    font-size: 12px !important;
+    line-height: 2;
+}
+
+/* KEEP OPEN BOOK CENTERED */
+
+.book-3d.opening {
+    transform-origin: center center;
+}
