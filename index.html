@@ -231,26 +231,32 @@ function openBook() {
 
     clearTimeout(bookOpeningTimer);
 
+    // Start cover opening
     book.classList.add("opening");
 
+    // Wait until the book-opening animation finishes
     setTimeout(() => {
 
-        cover.style.transition = "opacity 1s ease";
+        // Hide the book screen completely first
+        cover.style.transition = "opacity 0.8s ease";
         cover.style.opacity = "0";
 
         setTimeout(() => {
 
             cover.style.display = "none";
-            
+
+            // Only now reveal the introduction
             main.style.display = "block";
             main.style.opacity = "0";
-            main.style.transition = "opacity 1.2s ease";
 
             requestAnimationFrame(() => {
+
+                main.style.transition = "opacity 1.2s ease";
                 main.style.opacity = "1";
+
             });
 
-        }, 1000);
+        }, 850);
 
     }, 1800);
 }
