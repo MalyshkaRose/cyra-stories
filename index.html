@@ -13,36 +13,62 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 </script>
     <script>
-    function openBook() {
+
+let bookOpeningTimer;
+let bookAlreadyOpened = false;
+
+function openBook() {
 
     const book = document.querySelector(".book-3d");
     const cover = document.getElementById("bookOpening");
     const main = document.getElementById("mainContent");
 
-    if (book.classList.contains("opening")) return;
+    // Prevent multiple opening attempts
+    if (bookAlreadyOpened) return;
 
+    bookAlreadyOpened = true;
+
+    // Cancel automatic timer if user clicks first
+    clearTimeout(bookOpeningTimer);
+
+    // Start physical cover opening
     book.classList.add("opening");
 
+    // Wait for cover animation
     setTimeout(() => {
 
         cover.style.transition = "opacity 0.8s ease";
         cover.style.opacity = "0";
 
         setTimeout(() => {
+
             cover.style.display = "none";
+
             main.style.display = "block";
             main.style.opacity = "0";
             main.style.transition = "opacity 1s ease";
 
-            setTimeout(() => {
+            requestAnimationFrame(() => {
                 main.style.opacity = "1";
-            }, 50);
+            });
 
         }, 800);
 
-    }, 1400);
+    }, 1800);
 }
-    </script>
+
+
+// Automatically open book after 7 seconds
+
+window.addEventListener("load", () => {
+
+    bookOpeningTimer = setTimeout(() => {
+        openBook();
+    }, 7000);
+
+});
+
+</script>
 <body>
 
     <header class="site-header">
