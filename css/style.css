@@ -810,10 +810,8 @@ footer p {
     margin-bottom: 45px !important;
 }
 /* ========================================
-   UNFADING LOVE BOOK OPENING
+   UNFADING LOVE BOOK DISPLAY
 ======================================== */
-
-/* OPENING SCREEN */
 
 .book-opening {
     position: fixed;
@@ -827,27 +825,25 @@ footer p {
     background:
         radial-gradient(
             ellipse at center,
-            #24152f 0%,
-            #110b18 55%,
-            #08060d 100%
+            #24152f,
+            #110b18 60%,
+            #08060d
         );
 
     overflow: hidden;
-    perspective: 1800px;
+    perspective: 1600px;
 }
-
-/* COVER CONTAINER */
 
 .cover-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 24px;
 
     animation: coverReveal 1.2s ease both;
 }
 
-/* 3D BOOK */
+/* BOOK BODY */
 
 .book-3d {
     position: relative;
@@ -857,8 +853,6 @@ footer p {
     transform-style: preserve-3d;
     transform-origin: center center;
 
-    transform: rotateY(-12deg) rotateX(2deg);
-
     animation: bookFloat 5s ease-in-out infinite;
 
     cursor: pointer;
@@ -866,7 +860,7 @@ footer p {
 
 /* FRONT COVER */
 
-.book-3d .book-cover {
+.book-cover {
     display: block;
 
     width: 100%;
@@ -878,33 +872,31 @@ footer p {
     position: relative;
     z-index: 3;
 
-    border-radius: 3px 6px 6px 3px;
+    border-radius: 3px 5px 5px 3px;
 
     transform-origin: left center;
-    transform: translateZ(12px);
+    transform: translateZ(8px);
 
     backface-visibility: hidden;
 
     box-shadow:
-        5px 8px 15px rgba(0, 0, 0, 0.35),
-        12px 15px 30px rgba(0, 0, 0, 0.45);
+        5px 8px 15px rgba(0,0,0,.35),
+        12px 15px 30px rgba(0,0,0,.45);
 
-    transition:
-        transform 1.8s cubic-bezier(0.65, 0, 0.35, 1),
-        box-shadow 1.8s ease;
+    transition: transform 1.8s cubic-bezier(.65,0,.35,1);
 
     will-change: transform;
 }
 
-/* BOOK SPINE / BINDING */
+/* LEFT HARDCOVER BINDING */
 
 .book-spine {
     position: absolute;
 
     top: 0;
-    left: -19px;
+    left: -17px;
 
-    width: 22px;
+    width: 20px;
     height: 100%;
 
     z-index: 2;
@@ -912,75 +904,68 @@ footer p {
     background:
         linear-gradient(
             to right,
-            #100a16 0%,
-            #382342 25%,
-            #654477 48%,
-            #35203f 75%,
-            #17101e 100%
+            #100a16,
+            #392343 25%,
+            #68487b 50%,
+            #38223f 75%,
+            #17101e
         );
 
-    transform: rotateY(-90deg) translateZ(10px);
-    transform-origin: right center;
-
-    border-radius: 4px 0 0 4px;
+    border-radius: 5px 0 0 5px;
 
     box-shadow:
-        -7px 5px 15px rgba(0, 0, 0, 0.55);
+        -7px 5px 15px rgba(0,0,0,.55),
+        inset 2px 0 4px rgba(255,255,255,.12);
 }
-
-/* SPINE HIGHLIGHT */
 
 .book-spine::after {
     content: "";
 
     position: absolute;
 
-    top: 4%;
-    left: 45%;
+    top: 3%;
+    right: 4px;
 
     width: 2px;
-    height: 92%;
+    height: 94%;
 
-    background: rgba(218, 183, 239, 0.35);
-
-    box-shadow: 3px 0 5px rgba(0, 0, 0, 0.3);
+    background: rgba(218,183,239,.3);
 }
 
-/* PAGE EDGES */
+/* RIGHT PAGE EDGES */
 
 .book-pages {
     position: absolute;
 
-    top: 9px;
+    top: 8px;
     right: -15px;
 
     width: 18px;
-    height: calc(100% - 18px);
+    height: calc(100% - 16px);
 
     z-index: 1;
 
     background:
         repeating-linear-gradient(
             to right,
-            #cfc4b0 0px,
+            #d4c9b7 0px,
             #fffaf0 2px,
-            #e7dece 4px
+            #e6dccb 4px
         );
-
-    transform: translateZ(-2px) skewY(2deg);
 
     border-radius: 0 4px 4px 0;
 
     box-shadow:
-        5px 5px 10px rgba(0, 0, 0, 0.3);
+        5px 5px 12px rgba(0,0,0,.35);
 }
 
-/* BOOK FLOATING MOVEMENT */
+/* FLOATING EFFECT */
 
 @keyframes bookFloat {
 
     0%, 100% {
         transform:
+            perspective(1400px)
             rotateY(-12deg)
             rotateX(2deg)
             translateY(0);
@@ -988,19 +973,20 @@ footer p {
 
     50% {
         transform:
+            perspective(1400px)
             rotateY(-12deg)
             rotateX(2deg)
             translateY(-9px);
     }
 }
 
-/* COVER APPEARANCE */
+/* INITIAL APPEARANCE */
 
 @keyframes coverReveal {
 
     from {
         opacity: 0;
-        transform: translateY(25px) scale(0.94);
+        transform: translateY(25px) scale(.94);
     }
 
     to {
@@ -1009,18 +995,18 @@ footer p {
     }
 }
 
-/* AUTHOR TEXT */
+/* AUTHOR CREDIT */
 
 .cover-author {
     color: #c9a8e8;
 
-    letter-spacing: 4px;
     font-size: 11px;
+    letter-spacing: 4px;
     text-align: center;
 }
 
 /* ========================================
-   PHYSICAL BOOK OPENING ANIMATION
+   BOOK OPENING
 ======================================== */
 
 .book-3d.opening {
@@ -1029,32 +1015,15 @@ footer p {
 
 .book-3d.opening .book-cover {
     transform:
-        translateZ(12px)
+        translateZ(8px)
         rotateY(-155deg);
-
-    box-shadow:
-        -12px 5px 20px rgba(0, 0, 0, 0.5);
-
-    transition:
-        transform 1.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
-
-.book-3d.opening .book-pages {
-    transform:
-        translateX(5px)
-        translateZ(-2px)
-        skewY(2deg);
-
-    transition: transform 1.8s ease;
-}
-
-/* SPINE REMAINS VISIBLE DURING OPENING */
 
 .book-3d.opening .book-spine {
     opacity: 1;
 }
 
-/* MOBILE ADJUSTMENTS */
+/* MOBILE */
 
 @media (max-width: 500px) {
 
@@ -1062,18 +1031,18 @@ footer p {
         width: min(75vw, 300px);
     }
 
-    .book-3d .book-cover {
+    .book-cover {
         max-height: 60vh;
     }
 
     .book-spine {
-        left: -15px;
-        width: 18px;
+        left: -14px;
+        width: 17px;
     }
 
     .book-pages {
         right: -12px;
-        width: 14px;
+        width: 15px;
     }
 
     .cover-author {
@@ -1082,14 +1051,11 @@ footer p {
     }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .book-3d {
-        animation: none;
-    }
-
+    .book-3d,
     .cover-container {
         animation: none;
     }
