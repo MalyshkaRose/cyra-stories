@@ -186,34 +186,73 @@ This story is about a man who is suffering from Philophobia, a girl who is Depre
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-// BOOK OPENING
-let bookOpeningTimer;
+let pageFlip;
 let bookAlreadyOpened = false;
 
+// INITIALIZE BOOK
+function initializeBook() {
+
+    const bookElement = document.getElementById("flipbook");
+
+    if (!bookElement || typeof St !== "object") {
+        console.error("PageFlip library not loaded.");
+        return;
+    }
+
+    pageFlip = new St.PageFlip(bookElement, {
+
+        width: 340,
+        height: 510,
+
+        size: "fixed",
+        minWidth: 280,
+        maxWidth: 340,
+        minHeight: 420,
+        maxHeight: 510,
+
+        showCover: true,
+        usePortrait: false,
+
+        drawShadow: true,
+        flippingTime: 1200,
+
+        maxShadowOpacity: 0.5,
+        mobileScrollSupport: false,
+
+        startPage: 0,
+        autoSize: true
+
+    });
+
+    pageFlip.loadFromHTML(
+        document.querySelectorAll(".flip-page")
+    );
+}
+
+// OPEN BOOK
 function openBook() {
 
-    if (bookAlreadyOpened) return;
-
-    const book = document.querySelector(".book-3d");
-    const cover = document.getElementById("bookOpening");
-    const main = document.getElementById("mainContent");
-
-    if (!book || !cover || !main) return;
+    if (bookAlreadyOpened || !pageFlip) return;
 
     bookAlreadyOpened = true;
-    clearTimeout(bookOpeningTimer);
 
-    // Start the book opening and page-turn animation
-    book.classList.add("opening");
+    // Open hardcover
+    pageFlip.flipNext();
 
-    // Wait for the page-turn animation to finish
+    // Turn to dedication and title pages
+    setTimeout(() => {
+        pageFlip.flipNext();
+    }, 1600);
+
+    // Close opening screen after animation
     setTimeout(() => {
 
-        // Fade out the book-opening screen
+        const cover = document.getElementById("bookOpening");
+        const main = document.getElementById("mainContent");
+
         cover.style.transition = "opacity 0.8s ease";
         cover.style.opacity = "0";
 
-        // Reveal the existing introduction after the book disappears
         setTimeout(() => {
 
             cover.style.display = "none";
@@ -228,13 +267,20 @@ function openBook() {
 
         }, 850);
 
-    }, 3800);
+    }, 3400);
 }
 
-// AUTOMATIC OPENING AFTER 7 SECONDS
-bookOpeningTimer = setTimeout(() => {
-    openBook();
-}, 7000);
+// INITIALIZE AFTER PAGE LOAD
+window.addEventListener("load", () => {
+
+    initializeBook();
+
+    // Automatic opening after 7 seconds
+    setTimeout(() => {
+        openBook();
+    }, 7000);
+
+});
 
 </script>
 </body>
