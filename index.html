@@ -26,159 +26,72 @@
 
 <section class="book-opening" id="bookOpening">
 
-    <div class="cover-container">
+    <div class="flipbook-container">
 
-        <div class="book-3d" onclick="openBook()">
+        <div id="flipbook">
 
-            <!-- BOOK SPREAD -->
-
-            <div class="book-spread">
-
-                <!-- LEFT PAGE -->
-
-                <div class="spread-page left-spread">
-
-                    <div class="page-content dedication-content">
-
-                        <span class="page-ornament">❧</span>
-
-                        <h2>DEDICATION</h2>
-
-                        <div class="dedication-text">
-
-                            <p>
-                                To the hearts that loved quietly,
-                                to the souls that held on despite the distance,
-                                and to those who found a home
-                                in someone else's presence.
-                            </p>
-
-                            <p>
-                                For every unspoken confession,
-                                every lingering memory,
-                                and every feeling that time could never erase.
-                            </p>
-
-                            <p>
-                                May you always find a love
-                                that feels like coming home.
-                            </p>
-
-                        </div>
-
-                        <span class="page-ornament bottom-ornament">♡</span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- RIGHT PAGE -->
-
-                <div class="spread-page right-spread">
-
-                    <div class="page-content title-content">
-
-                        <span class="page-ornament">❧</span>
-
-                        <p class="title-author-top">A NOVEL</p>
-
-                        <h1>UNFADING<br>LOVE</h1>
-
-                        <div class="title-decoration">♡ ❧ ♡</div>
-
-                        <p class="title-tagline">
-                            Some feelings never fade,<br>
-                            Some hearts never forget.
-                        </p>
-
-                        <p class="title-author-bottom">CYRA RHYS</p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- TURNING PAGE -->
-
-            <div class="turning-page">
-
-                <!-- FRONT OF TURNING PAGE -->
-
-                <div class="turning-front"></div>
-
-                <!-- BACK OF TURNING PAGE -->
-
-                <div class="turning-back">
-
-                    <div class="page-content dedication-content">
-
-                        <span class="page-ornament">❧</span>
-
-                        <h2>DEDICATION</h2>
-
-                        <div class="dedication-text">
-
-                            <p>
-                                To the hearts that loved quietly,
-                                to the souls that held on despite the distance,
-                                and to those who found a home
-                                in someone else's presence.
-                            </p>
-
-                            <p>
-                                For every unspoken confession,
-                                every lingering memory,
-                                and every feeling that time could never erase.
-                            </p>
-
-                            <p>
-                                May you always find a love
-                                that feels like coming home.
-                            </p>
-
-                        </div>
-
-                        <span class="page-ornament bottom-ornament">♡</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- HARDCOVER FRONT -->
-
-            <div class="book-cover">
-
+            <!-- FRONT HARDCOVER -->
+            <div class="flip-page" data-density="hard">
                 <img
                     src="images/unfading-love.webp"
                     alt="UnFading Love by Cyra Rhys"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
                 >
-
             </div>
 
+            <!-- INSIDE COVER -->
+            <div class="flip-page blank-page"></div>
 
-            <!-- BOOK STRUCTURE -->
+            <!-- BLANK PAGE -->
+            <div class="flip-page blank-page"></div>
 
-            <div class="book-pages"></div>
+            <!-- DEDICATION -->
+            <div class="flip-page">
+                <div class="page-content dedication-content">
+                    <span class="page-ornament">❧</span>
+                    <h2>DEDICATION</h2>
 
-            <div class="book-spine"></div>
+                    <div class="dedication-text">
+                        <p>To the hearts that loved quietly,
+                        to the souls that held on despite the distance,
+                        and to those who found a home
+                        in someone else's presence.</p>
+
+                        <p>For every unspoken confession,
+                        every lingering memory,
+                        and every feeling that time could never erase.</p>
+
+                        <p>May you always find a love
+                        that feels like coming home.</p>
+                    </div>
+
+                    <span class="page-ornament">♡</span>
+                </div>
+            </div>
+
+            <!-- TITLE PAGE -->
+            <div class="flip-page">
+                <div class="page-content title-content">
+                    <span class="page-ornament">❧</span>
+                    <p>A NOVEL</p>
+
+                    <h1>UNFADING<br>LOVE</h1>
+
+                    <div class="title-decoration">♡ ❧ ♡</div>
+
+                    <p class="title-tagline">
+                        Some feelings never fade,<br>
+                        Some hearts never forget.
+                    </p>
+
+                    <p class="title-author-bottom">CYRA RHYS</p>
+                </div>
+            </div>
 
         </div>
-
-        <p class="cover-author">A NOVEL BY CYRA RHYS</p>
 
     </div>
 
 </section>
-
     <main id="mainContent" style="display: none;">
         
         <section class="hero">
