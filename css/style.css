@@ -1060,3 +1060,27 @@ footer p {
         animation: none;
     }
 }
+/* INNER BOOK PAGES */
+
+.book-inner {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            to right,
+            #d8cdbb,
+            #fffaf0 8%,
+            #fffdf7 50%,
+            #eee5d6 100%
+        );
+
+    border-radius: 3px 5px 5px 3px;
+
+    box-shadow:
+        inset 8px 0 15px rgba(0,0,0,0.12),
+        4px 5px 15px rgba(0,0,0,0.25);
+}
